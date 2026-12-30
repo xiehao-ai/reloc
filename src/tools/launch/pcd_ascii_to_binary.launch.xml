@@ -1,0 +1,27 @@
+<launch>
+
+    <!-- 输入 ASCII PCD -->
+    <arg name="input_path"
+         default="/home/xiehao/data/test_reloc/yuanqu/merged_with_TestBRound2_preview_0.1m.pcd"/>
+
+    <!-- 输出 Binary XYZI PCD -->
+    <arg name="output_path"
+         default="/home/xiehao/data/test_reloc/yuanqu/yuanqu_binary.pcd"/>
+
+    <node
+        pkg="tools"
+        exec="pcd_ascii_to_binary"
+        name="pcd_ascii_to_binary"
+        output="screen">
+
+        <param
+            name="input_path"
+            value="$(var input_path)"/>
+
+        <param
+            name="output_path"
+            value="$(var output_path)"/>
+
+    </node>
+
+</launch>

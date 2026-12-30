@@ -1,0 +1,16 @@
+<launch>
+    <!-- 输入 pcd 文件 -->
+    <arg name="input_pcd"
+         default="/home/xiehao/data/test_reloc/bags/test_pcd/8.pcd"/>
+
+    <!-- 输出 雷达图像 文件 -->
+    <arg name="out_dir"
+         default="/home/xiehao/data/test_reloc/bags"/>
+    <arg name="width"
+         default="600"/>
+    <arg name="height"
+         default="200"/>
+
+    <!-- 离线读取 bag 并保存 PCD -->
+    <executable output="screen" cmd="ros2 run tools generate_lidar_image $(var input_pcd) $(var out_dir) $(var width) $(var height)"/>
+</launch>

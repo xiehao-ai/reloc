@@ -1,0 +1,18 @@
+<launch>
+  <arg name="input_pcd" default="/home/xiehao/data/test_reloc/60suo/cloud_03.pcd"/>
+  <arg name="output_dir" default="/home/xiehao/data/test_reloc/60suo/outdoor_sampler"/>
+  <arg name="has_intensity" default="false"/>
+  <arg name="block_size" default="100.0"/>
+  <arg name="overlap" default="0.0"/>
+  <arg name="batch_points" default="1000000"/>
+  <arg name="max_open_files" default="32"/>
+  <node pkg="tools" exec="outdoor_map_sampler" name="outdoor_map_sampler" output="screen">
+    <param name="input_pcd" value="$(var input_pcd)"/>
+    <param name="output_dir" value="$(var output_dir)"/>
+    <param name="has_intensity" value="$(var has_intensity)"/>
+    <param name="block_size" value="$(var block_size)"/>
+    <param name="overlap" value="$(var overlap)"/>
+    <param name="batch_points" value="$(var batch_points)"/>
+    <param name="max_open_files" value="$(var max_open_files)"/>
+  </node>
+</launch>

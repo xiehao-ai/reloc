@@ -1,0 +1,7 @@
+<launch>
+    <arg name="config_file"
+         default="$(find-pkg-share reloc)/config/online_config.yaml"/>
+    <node name="test" pkg="reloc" exec="test_online_node" output="screen">
+        <param name="config_file" value="$(var config_file)"/>
+    </node>
+</launch>

@@ -1,0 +1,18 @@
+<launch>
+    <!-- 离线 Scan Context 数据库 -->
+    <arg name="database_path"
+         default="/home/xiehao/data/test_reloc/yuanqu/datebase2/scan_context.bin"/>
+
+    <!-- 查询点云 PCD -->
+    <arg name="query_pcd"
+         default="/home/xiehao/data/test_reloc/yuanqu/datebase2/res/query_sensor.pcd"/>
+
+    <!-- 固定数据库索引，从 0 开始 -->
+    <arg name="index" default="3752"/>
+
+    <!-- 必须与离线建库时的 SC 半径一致 -->
+    <arg name="max_radius" default="30.0"/>
+
+    <!-- 测试程序 -->
+    <executable output="screen" cmd="ros2 run tools sc_descriptor_test $(var database_path) $(var query_pcd) $(var index) $(var max_radius)"/>
+</launch>

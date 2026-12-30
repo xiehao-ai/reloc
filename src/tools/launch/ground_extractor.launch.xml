@@ -1,0 +1,20 @@
+<launch>
+  <arg name="input" default="/home/xiehao/data/test_reloc/yuanqu/outdoor_sampler/blocks"/>
+  <arg name="output_dir" default="/home/xiehao/data/test_reloc/yuanqu/outdoor_sampler/ground"/>
+  <node pkg="tools" exec="ground_extractor" name="ground_extractor" output="screen">
+    <param name="input" value="$(var input)"/>
+    <param name="output_dir" value="$(var output_dir)"/>
+    <param name="resolution" value="0.5"/>
+    <param name="min_points" value="3"/>
+    <param name="max_std" value="0.18"/>
+    <param name="slope" value="0.30"/>
+    <param name="height_offset" value="0.20"/>
+    <param name="obstacle_threshold" value="0.10"/>
+    <param name="max_morph_radius" value="16"/>
+    <param name="interpolation_steps" value="80"/>
+    <param name="confidence_decay" value="0.97"/>
+    <param name="min_confidence" value="0.035"/>
+    <param name="refinement_iterations" value="2"/>
+    <param name="max_interpolation_step" value="0.32"/>
+  </node>
+</launch>

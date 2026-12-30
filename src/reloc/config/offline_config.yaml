@@ -1,0 +1,82 @@
+offline_sampler:
+  yaw_samples: 6  # 每个采样点在 360° 内均匀采样，1 恢复单朝向
+  map_pcd_path: "/home/xiehao/data/60suo/cloud_03.pcd"  # 全局点云地图路径
+  database_path: "/home/xiehao/global_reloc_ws/offline_build_h050/database_yaw6"  # 要构建的离线数据库存放路径
+  log_path: "/home/xiehao/global_reloc_ws/res/log/reloc_offline.log"   # 算法运行 log 保存路径
+  save_scan_pcd: true   # 存扫描的虚拟点云，debug 时候用
+  ####### 下面四个参数是使用之前运行 build_offline_database.py 生成的文件 #######
+  blocks_index_csv: "/home/xiehao/global_reloc_ws/offline_build_h050/map_blocks/blocks_index.csv"
+  blocks_dir: "/home/xiehao/global_reloc_ws/offline_build_h050/map_blocks/blocks"
+  local_map_manifest_csv: "/home/xiehao/global_reloc_ws/offline_build_h050/viewpoint_results/local_map_manifest.csv"   # 找到当前采样点附近的 block
+  viewpoints_csv: "/home/xiehao/global_reloc_ws/offline_build_h050/viewpoint_results/viewpoints.csv"
+
+
+actual_scanner:
+  sample_csv_file: "mid360.csv"   # mid360采样轨迹
+  min_range: 0.2    # 最小扫描距离
+  max_range: 30.0   # 最大扫描距离
+
+  mount_roll_deg: 0.0   # 设备安装角度
+  mount_pitch_deg: 20.0
+  mount_yaw_deg: 0.0
+
+  duration: 1.0         # 模拟扫描时长，单位 秒
+  point_rate: 200000.0  # 每秒模拟发射的射线数量
+  voxel: 0.15           # PCD 地图体素索引的边长，单位 米
+  start_index: 0        # 从 CSV 中第几条扫描方向开始
+  stride: 1             # 射线采样步长，控制是否跳过部分射线
+  threads: 8            # OpenMP 并行射线投射的线程数
+
+  min_point_num: 10000  # 过滤掉小于该点数的点云帧
+
+
+scancontext:
+  lidar_height_offset: 30.0
+  pc_max_radius: 30
+  top_k: 5
+
+
+# =========================================================
+# 下面这些目前先不用
+# =========================================================
+map:
+  resolution: 0.2    # 每个体素的边长，单位: m
+  padding: 0.5    # 在点云边界外额外扩展，单位: m
+  min_points_per_voxel: 2   # 每个有效栅格中最少包含的点数
+
+sampler:
+  r_clearance: 1.0  # 无人机安全距离  r_uav + r_safe
+  r_separation: 1.0  # 采样距离间隔（两个采样点之间的距离阈值）  r_sep
+  ray_directions: 64  # 射线方向数
+  ray_max_range: 30.0  # 最大射程
+  min_ray_hits: 10   # 最小命中数量
+  min_expand_dist: 0.5  # 最小扩展距离
+  max_expand_dist: 2.0  # 最大扩展距离
+  reference_window_start: 5  # 参考窗口起始
+  reference_window_end: 10  # 参考窗口结束
+  stop_ratio: 0.4  # 停止比率
+  window_size: 10000  # 采样窗口大小
+  max_iterations: 200000  # 最大迭代采样次数
+  random_seed: 132  # 随机种子
+
+scanner:
+  # occupancy_file: "/data/occupancy_u8.bin"
+  # samples_file: "/data/samples_xyz.csv"
+
+  min_range: 0.2
+  max_range: 30.0
+
+  azimuth_min_deg: -180.0
+  azimuth_max_deg: 180.0
+  azimuth_step_deg: 0.2
+
+  elevation_min_deg: -7.0
+  elevation_max_deg: 52.0
+  elevation_step_deg: 0.2
+
+  mount_roll_deg: 0.0
+  mount_pitch_deg: 15.0
+  mount_yaw_deg: 0.0
+
+  min_point_num: 10000
+

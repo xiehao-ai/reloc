@@ -1,0 +1,15 @@
+/build/
+/install/
+/log/
+/res
+/offline_build*/
+/res/log/
+/results/
+/database.zip
+/1217.zip
+/1224.zip
+/.agents/
+/.aws/
+/.codex/
+__pycache__/
+*.py[cod]

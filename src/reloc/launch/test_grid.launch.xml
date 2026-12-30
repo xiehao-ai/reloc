@@ -1,0 +1,16 @@
+<launch>
+  <arg name="map_pcd" default="/home/xiehao/data/test_reloc/60suo/cloud_03.pcd"/>
+  <arg name="output_dir" default="data"/>
+  <node pkg="reloc" exec="test_grid_node" name="test_grid" output="screen">
+    <param name="map.map_pcd_path" value="$(var map_pcd)"/>
+    <param name="scanner.output_dir" value="$(var output_dir)"/>
+    <param name="scanner.min_range" value="0.2"/>
+    <param name="scanner.max_range" value="30.0"/>
+    <param name="scanner.azimuth_min_deg" value="0.0"/>
+    <param name="scanner.azimuth_max_deg" value="360.0"/>
+    <param name="scanner.azimuth_step_deg" value="0.2"/>
+    <param name="scanner.elevation_min_deg" value="-7.0"/>
+    <param name="scanner.elevation_max_deg" value="52.0"/>
+    <param name="scanner.elevation_step_deg" value="0.5"/>
+  </node>
+</launch>

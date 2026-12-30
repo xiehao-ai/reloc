@@ -1,0 +1,20 @@
+<launch>
+<!-- Launch file for Livox Horizon LiDAR -->
+
+	<arg name="rviz" default="true" />
+
+    <node pkg="sfast_lio" exec="fastlio_mapping" name="laserMapping" output="screen">
+        <param from="$(find-pkg-share sfast_lio)/config/horizon.yaml"/>
+        <param name="feature_extract_enable" value="false"/>
+        <param name="point_filter_num" value="3"/>
+        <param name="max_iteration" value="3" />
+        <param name="filter_size_surf" value="0.5" />
+        <param name="filter_size_map" value="0.5" />
+        <param name="cube_side_length" value="1000.0" />
+    </node>
+
+	<group if="$(var rviz)">
+	<node launch-prefix="nice" pkg="rviz2" exec="rviz2" name="rviz" args="-d $(find-pkg-share sfast_lio)/rviz_cfg/loam_livox.rviz" />
+	</group>
+
+</launch>

@@ -1,0 +1,21 @@
+<launch>
+  <arg name="lidar_height" default="0.5"/>
+  <arg name="blocks_dir" default="/home/xiehao/data/test_reloc/yuanqu/outdoor_sampler/split_blocks_50m_overlap_5m"/>
+  <arg name="blocks_index" default="/home/xiehao/data/test_reloc/yuanqu/viewpoint_results/view.csv"/>
+  <arg name="ground_dir" default="/home/xiehao/data/test_reloc/yuanqu/outdoor_sampler/ground"/>
+  <arg name="output_dir" default="/home/xiehao/data/test_reloc/yuanqu/viewpoint_results"/>
+  <node pkg="tools" exec="viewpoint_sampler" name="viewpoint_sampler" output="screen">
+    <param name="ground_dir" value="$(var ground_dir)"/>
+    <param name="blocks_index" value="$(var blocks_index)"/>
+    <param name="blocks_dir" value="$(var blocks_dir)"/>
+    <param name="output_dir" value="$(var output_dir)"/>
+    <param name="sample_spacing" value="5.0"/>
+    <param name="lidar_height" value="$(var lidar_height)"/>
+    <param name="ground_search_radius" value="1.0"/>
+    <param name="min_ground_confidence" value="0.5"/>
+    <param name="min_ground_points" value="3"/>
+    <param name="scan_radius" value="30.0"/>
+    <param name="export_local_maps" value="false"/>
+    <param name="max_local_maps" value="0"/>
+  </node>
+</launch>

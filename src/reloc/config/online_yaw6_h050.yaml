@@ -1,0 +1,84 @@
+online_loc:
+  # map_path: "/home/xiehao/data/test_reloc/yuanqu/outdoor_sampler/split_blocks_50m_overlap_5m"
+  map_path: "/home/xiehao/global_reloc_ws/offline_build_h050/map_blocks"   # 全局地图切块目录
+  query_pcd_path: "/home/xiehao/data/60suo/rt60_ros1/rt60_03_first20.pcd"     # 当前帧查询点云
+  database_path: "/home/xiehao/global_reloc_ws/offline_build_h050/database_yaw6"   # 使用离线生成的数据库
+  save_log_path: "/home/xiehao/global_reloc_ws/res/log/reloc_online.log"   # 算法运行 log 保存路径
+  save_scan_pcd: true
+  use_raw_query_cloud: true   # Scan Context 回退时使用原始查询点云；false 使用虚拟扫描点云
+  use_coarse_registration: true  # true: 启用下方粗配准流程；false: 从 SC 初值直接运行 GICP
+  early_stop_fitness_threshold: 1.0  # 单位 m²；GICP fitness 严格小于此值时提前返回，0 关闭提前返回
+  restore_pitch_to_horizon: 20.0  # 将扫描的当前帧点云恢复至水平视角，这里对于机器狗只需恢复 pitch
+  registration_voxel_size: 0.5  # 查询点云和局部地图配准前的体素边长，单位 米
+
+yaw_search:
+  enabled: true           # 开启粗配准时，先尝试航向搜索 + GICP，再按需调用 matcher
+  max_fitness: 1.0        # 验收上限，单位 m²
+  overlap_distance: 0.5   # 统计重叠率时允许的最近邻距离，单位 m
+  min_overlap: 0.7        # 配准后达到上述距离要求的查询点比例
+
+map:   # 暂时不用
+  resolution: 0.2    # 每个体素的边长，单位: m
+  padding: 0.5    # 在点云边界外额外扩展，单位: m
+  min_points_per_voxel: 4   # 每个有效栅格中最少包含的点数
+
+
+actual_scanner:
+  sample_csv_file: "mid360.csv"
+  min_range: 0.5
+  max_range: 30.0
+
+  mount_roll_deg: 0.0   # 这里不需要再模拟设备安装倾角
+  mount_pitch_deg: 0.0
+  mount_yaw_deg: 0.0
+
+  duration: 1.0         # 模拟扫描时长，单位 秒
+  point_rate: 200000.0  # 每秒模拟发射的射线数量
+  voxel: 0.15           # PCD 地图体素索引的边长，单位 米
+  start_index: 0        # 从 CSV 中第几条扫描方向开始
+  stride: 1             # 射线采样步长，控制是否跳过部分射线
+  threads: 8            # OpenMP 并行射线投射的线程数
+
+  min_point_num: 10000
+
+
+scancontext:
+  lidar_height_offset: 30.0
+  pc_max_radius: 30
+  top_k: 7  # 每种检索验证前 7 个不同采样位置
+
+matcher:
+  enable_quatro: true  # 开启粗配准时，true 使用 Quatro，false 使用原 FPFH + RANSAC
+
+quatro:
+  use_optimized_matching: true
+  estimat_scale: false
+  quatro_max_num_corres: 1000
+  quatro_max_iter: 100
+  quatro_distance_threshold: 10.0
+  fpfh_normal_radius: 0.8
+  fpfh_radius: 2.0
+  noise_bound: 0.3
+  rot_gnc_factor: 1.4
+  rot_cost_diff_thr: 0.0001
+
+small_gicp:  # 在线 RegisterGICP 精配准
+  covariance_neighbors: 20          # 每个点估计协方差时使用的近邻数，至少 5
+  max_correspondence_distance: 2.0  # 匹配点对的最大距离，米
+  max_iterations: 100               # 每个候选的最大迭代次数
+  translation_eps: 0.001            # 单次平移更新的收敛阈值，米
+  rotation_eps_deg: 0.1             # 单次旋转更新的收敛阈值，度
+  num_threads: 4                    # 构树、协方差估计和优化的线程数
+  min_inliers: 3                    # 接受收敛结果所需的最少内点数
+  verbose: false                    # 输出优化器的逐次迭代信息
+
+nano_gicp:
+  nano_thread_number: 0
+  nano_correspondences_number: 15
+  nano_max_iter: 32
+  nano_ransac_max_iter: 5
+  max_corr_dist: 2.0
+  icp_score_thr: 10.0
+  transformation_epsilon: 0.01
+  euclidean_fitness_epsilon: 0.01
+  ransac_outlier_rejection_threshold: 1.0

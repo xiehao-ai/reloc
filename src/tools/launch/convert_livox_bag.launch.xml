@@ -1,0 +1,14 @@
+<launch>
+    <!-- 输入 ROS2 bag 路径 -->
+    <arg name="input_bag" />
+
+    <!-- 输出 PointCloud2 bag 路径 -->
+    <arg name="output_bag" />
+
+    <!-- Livox CustomMsg 转 PointCloud2 -->
+    <node pkg="tools"
+          exec="convert_livox_bag"
+          name="convert_livox_bag"
+          output="screen"
+          args="$(var input_bag) $(var output_bag)" />
+</launch>

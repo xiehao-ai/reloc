@@ -1,0 +1,47 @@
+<launch>
+    <!-- OpenMP 线程数 -->
+    <arg name="threads" default="1"/>
+
+    <!-- 输入输出路径 -->
+    <arg name="map" default="/home/xiehao/data/test_reloc/yuanqu/bags/test_pcd/5.pcd"/>
+    <arg name="csv" default="$(find-pkg-share reloc)/config/mid360.csv"/>
+    <arg name="output" default="/home/xiehao/data/test_reloc/yuanqu/scan_actual_mid360.pcd"/>
+
+    <!-- MID360 在地图坐标系中的位置，单位 m -->
+    <arg name="x" default="0.0"/>
+    <arg name="y" default="0.0"/>
+    <arg name="z" default="0.0"/>
+
+    <!-- MID360 姿态，单位 degree -->
+    <arg name="roll" default="0.0"/>
+    <arg name="pitch" default="0.0"/>
+    <arg name="yaw" default="0.0"/>
+
+    <!-- 扫描参数 -->
+    <arg name="duration" default="1.0"/>
+    <arg name="point_rate" default="200000"/>
+    <arg name="voxel" default="0.15"/>
+    <arg name="min_range" default="0.4"/>
+    <arg name="max_range" default="30.0"/>
+
+    <!-- sensor 或 map -->
+    <arg name="frame" default="sensor"/>
+
+        <set_env name="OMP_NUM_THREADS" value="$(var threads)"/>
+    <executable output="screen" cmd="ros2 run tools mid360_sim --map $(var map)
+                --csv $(var csv)
+                --output $(var output)
+                --x $(var x)
+                --y $(var y)
+                --z $(var z)
+                --roll $(var roll)
+                --pitch $(var pitch)
+                --yaw $(var yaw)
+                --duration $(var duration)
+                --point-rate $(var point_rate)
+                --voxel $(var voxel)
+                --min-range $(var min_range)
+                --max-range $(var max_range)
+                --frame $(var frame)"/>
+        <!-- 设置当前节点的 OpenMP 线程数 -->
+</launch>

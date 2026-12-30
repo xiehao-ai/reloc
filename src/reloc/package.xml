@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>reloc</name>
+  <version>0.0.0</version>
+  <description>Global LiDAR relocalization</description>
+  <maintainer email="xiehao@todo.todo">xiehao</maintainer>
+  <license>TODO</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>pcl_conversions</depend>
+  <depend>quatro</depend>
+  <depend>nano_gicp</depend>
+  <depend>small_gicp</depend>
+  <depend>eigen</depend>
+  <depend>libpcl-all-dev</depend>
+  <depend>libopencv-dev</depend>
+  <depend>libyaml-cpp-dev</depend>
+  <depend>liblz4-dev</depend>
+  <depend>libspdlog-dev</depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>sfast_lio</exec_depend>
+  <exec_depend>ros2run</exec_depend>
+  <exec_depend>tools</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

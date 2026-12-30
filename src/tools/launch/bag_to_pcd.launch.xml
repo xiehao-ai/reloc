@@ -1,0 +1,23 @@
+<launch>
+    <!-- 输入 bag 文件 -->
+    <arg name="input_bag"/>
+
+    <!-- 输出 PCD 文件 -->
+    <arg name="output_pcd"
+         default="/home/xiehao/data/test_reloc/yuanqu/bags/test_pcd/7.pcd"/>
+
+    <!-- PointCloud2 话题 -->
+    <arg name="topic"
+         default="/livox/lidar"/>
+
+    <!-- 累加帧数 -->
+    <arg name="num_frames"
+         default="20"/>
+
+    <!-- 离线读取 bag 并保存 PCD -->
+    <node pkg="tools"
+          exec="bag_to_pcd"
+          name="bag_to_pcd"
+          output="screen"
+          args="$(var input_bag) $(var output_pcd) $(var topic) $(var num_frames)"/>
+</launch>
